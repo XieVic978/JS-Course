@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>DOM projects</title>
+  </head>
+  <body>
+    <p>YouTube Subscribe Button</p>
+    <button onclick="
+      Subscribe();
+    " class = "js-subscribe-button">  Subscribe</button>
+
+    <p>Amazon Shipping Calculator</p>
+    <p>Orders under $40 = +$10 shipping.</p>
+    <p>Orders over $40 = FREE shipping.</p>
+
+
+    <input placeholder="Cost of order" class = "js-cost-input" onkeydown="handleCostsKeyDown(event);">
+
+    <button onclick = "
+      calculateTotal();
+    ">Calculate</button>
+    <p class ="js-cost"></p>
+
+
+
+    <input placeholder ="Add Text" class="js-add-text" onkeyup ="typeOnKeyUp()">
+    <p class="js-type"></p>
+
+    <script>
+
+
+      function typeOnKeyUp(){
+        const type = document.querySelector('.js-add-text');
+        document.querySelector('.js-type').innerHTML = type.value;
+
+      }
+      function handleCostsKeyDown(event){
+        if(event.key==='Enter'){
+        calculateTotal();
+        }
+      }
+      function calculateTotal(){
+        const inputElement = document.querySelector('.js-cost-input');
+        let cost = Number(inputElement.value);
+        cost = cost*100;
+        if(cost<4000){
+          cost +=1000;
+          cost = cost / 100;
+          
+        }
+        document.querySelector('.js-cost').innerHTML = `$${cost}`;
+      }
+    
+      function Subscribe(){
+        const buttonElement = document.querySelector('.js-subscribe-button');
+      
+        if(buttonElement.innerText ==='Subscribe'){
+          buttonElement.innerText = 'Subscribed'
+        } else {
+          buttonElement.innerText = 'Subscribe'
+        }
+      }
+    </script>
+
+  </body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+  </head>
+  <body>
+    <button onclick="
+        playGame('heads')
+        
+        ">heads</button>
+    <button onclick="
+    playGame('tails')
+    ">tails</button>
+
+
+    <script>
+      const score = {
+        wins: 0,
+        losses: 0
+        }
+
+      console.log(JSON.parse(localStorage.getItem('score')));
+
+
+    function playGame(guess){
+        
+      const randomNumber = Math.random();
+      let result;
+
+      if (randomNumber < 0.5) {
+          result = 'heads';
+      } else {
+          result = 'tails';
+      }
+
+      if (guess === result) {
+          score.wins+=1;
+          console.log(`You win! ${score.wins} times`);
+      } else {
+          score.losses+=1;
+          console.log(`You lose! ${score.losses} times`);
+      } 
+
+      localStorage.setItem('score',JSON.stringify(score));
+
+    };
+    </script>
+  </body>
+</html>

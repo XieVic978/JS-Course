@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+  
+  <head>
+    <title>DOM projects</title>
+    <style>
+      .subscribe-button {
+        border:none;
+        background-color: black;
+        color: white;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        padding-left: 15px;
+        padding-right: 15px;
+        font-weight: bold;
+        border-radius: 50px;
+        cursor:pointer;
+        margin-bottom: 30px;
+      }
+      .is-subscribed {
+        background-color: rgb(240, 240, 240);
+        color: black;
+      }
+      body{
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .cost-input{
+        font-size: 15px;
+        /*
+        padding-top: 10px;
+        padding-bottom: 10px;
+        padding-left: 10px;
+        padding-right: 10px;
+        */
+        padding: 10px; 
+      }
+      .calculate-button{
+        padding-top: 12px;
+        padding-bottom: 12px;
+        padding-left: 15px;
+        padding-right: 15px;
+        background-color: green;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <p>YouTube Subscribe Button</p>
+    <button onclick="
+      Subscribe();
+    " class = "js-subscribe-button subscribe-button" >  Subscribe</button>
+
+    <p>Amazon Shipping Calculator</p>
+    <p>Orders under $40 = +$10 shipping.</p>
+    <p>Orders over $40 = FREE shipping.</p>
+
+
+    <input placeholder="Cost of order" class = "js-cost-input cost-input" onkeydown="handleCostsKeyDown(event);">
+
+    <button onclick = "
+      calculateTotal();
+    " class ="calculate-button">Calculate</button>
+    <p class ="js-cost"></p>
+
+    <script>
+
+      String(25)
+      //console.log('25'-5);
+      //console.log('25'+5);
+
+      window.document
+      window.console.log('window');
+      window.alert
+      function handleCostsKeyDown(event){
+        if(event.key==='Enter'){
+        calculateTotal();
+        }
+      }
+      function calculateTotal(){
+        const inputElement = document.querySelector('.js-cost-input');
+        let cost = Number(inputElement.value);
+        if(cost<40){
+          cost +=10;
+        }
+        document.querySelector('.js-cost').innerHTML = `$${cost}`;
+      }
+    
+      function Subscribe(){
+        const buttonElement = document.querySelector('.js-subscribe-button');
+      
+        if(buttonElement.innerText ==='Subscribe'){
+          buttonElement.innerText = 'Subscribed';
+          buttonElement.classList.add('is-subscribed');
+        } else {
+          buttonElement.innerText = 'Subscribe';
+          buttonElement.classList.remove('is-subscribed')
+        }
+      }
+    </script>
+
+  </body>
+</html>
